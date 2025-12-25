@@ -1,0 +1,209 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>ZEXRO V1.00</title>  
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">  
+<style>  
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}  body{
+background:radial-gradient(circle at top,#160026,#050008);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+/* FLOATING NEON PARTICLES */
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#a855ff 1px,transparent 2px),
+radial-gradient(circle,#ff7cff 1px,transparent 2px);
+background-size:80px 80px,120px 120px;
+animation:float 25s linear infinite;
+opacity:.15;
+}
+@keyframes float{
+from{transform:translate(0,0);}
+to{transform:translate(-300px,-300px);}
+}
+
+/* MAIN BOX */
+.login-box{
+width:360px;
+padding:30px;
+border-radius:20px;
+position:relative;
+background:rgba(15,0,30,.85);
+box-shadow:0 0 40px #a855ff;
+animation:pulse 4s infinite alternate;
+}
+
+/* GLOW BREATHING */
+@keyframes pulse{
+from{box-shadow:0 0 25px #7c2ae8;}
+to{box-shadow:0 0 60px #c77dff;}
+}
+
+/* NEON BORDER */
+.login-box::before{
+content:"";
+position:absolute;
+inset:-2px;
+border-radius:22px;
+background:linear-gradient(120deg,#ff00ff,#7f00ff,#00ccff,#ff00ff);
+background-size:400% 400%;
+animation:border 6s linear infinite;
+z-index:-1;
+}
+@keyframes border{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:50% 20%;
+display:block;
+}
+
+/* AVATAR */
+.avatar{
+width:160px;
+height:160px;
+margin:0 auto 100px;
+border-radius:100%;
+overflow:hidden;
+border:3px solid #ff7cff;
+box-shadow:
+0 0 30px #ff00ff,
+0 0 60px rgba(255,0,255,.6),
+0 0 120px rgba(160,0,255,.6);
+animation:avatarGlow 2.5s infinite alternate;
+}
+@keyframes avatarGlow{
+from{
+box-shadow:
+0 0 15px #7f00ff,
+0 0 35px rgba(160,0,255,.4),
+0 0 70px rgba(160,0,255,.3);
+}
+to{
+box-shadow:
+0 0 40px #ff00ff,
+0 0 80px rgba(255,0,255,.8),
+0 0 160px rgba(255,0,255,.7);
+}
+}
+
+/* TEXT */
+h1{text-align:center;color:#d39bff;}
+p{text-align:center;color:#aaa;margin-bottom:25px;}
+
+/* INPUT */
+.field{
+background:#14001f;
+border-radius:12px;
+padding:12px 15px;
+display:flex;
+align-items:center;
+margin-bottom:15px;
+border:1px solid #a855ff;
+box-shadow:0 0 10px rgba(200,100,255,.3);
+}
+.field input{
+background:none;border:none;outline:none;
+color:white;width:100%;
+margin-left:10px;
+}
+
+/* BUTTONS */
+.btn{
+width:100%;
+padding:13px;
+background:linear-gradient(90deg,#8e2de2,#ff00ff,#00ccff);
+background-size:300% 300%;
+border:none;border-radius:12px;
+color:#fff;font-weight:600;
+cursor:pointer;
+animation:btnAnim 4s linear infinite;
+box-shadow:0 0 25px #ff00ff;
+}
+@keyframes btnAnim{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+.btn:hover{filter:brightness(1.3);}
+
+.btn2{
+width:100%;
+padding:12px;
+background:#14001f;
+border:1px solid #a855ff;
+border-radius:12px;
+color:#d39bff;
+margin-top:12px;
+cursor:pointer;
+box-shadow:0 0 10px rgba(200,100,255,.3);
+}
+
+/* FOOTER */
+.footer{
+text-align:center;
+font-size:12px;
+color:#888;
+margin-top:20px;
+}
+</style>
+
+</head>  <body>  
+<div class="login-box">  
+  <div class="avatar">  
+    <img src="https://files.catbox.moe/iy0auo.jpg">  
+  </div>    <h1>ZEXRO V1.00</h1>  
+  <p>Welcome to Website ZEXRO V1.00</p>    <div class="field">👤 <input type="text" placeholder="Username"></div>  
+  <div class="field">🔑 <input type="password" placeholder="Password"></div>  <button class="btn">🔒 LOGIN NOW</button>
+<button class="btn2">👑 VIEW PLANS & PRICING</button>
+
+  <div class="footer">© 2025 ZEXRO V1.00. All rights reserved.</div>  
+  
+  <script>
+document.querySelector(".btn").addEventListener("click", function(){
+
+  const user = document.querySelector('input[type="text"]').value;
+  const pass = document.querySelector('input[type="password"]').value;
+
+  if(user === "ZeXro" && pass === "ZeXro7"){
+    this.innerHTML = "ACCESS GRANTED";
+    this.style.background = "linear-gradient(90deg,#00ffcc,#00ff88)";
+    this.style.boxShadow = "0 0 40px #00ffcc";
+
+    setTimeout(()=>{
+      window.location.href = "panel.html";
+    },600);
+  }else{
+    this.innerHTML = "ACCESS DENIED";
+    this.style.background = "linear-gradient(90deg,#ff0033,#ff0055)";
+    this.style.boxShadow = "0 0 40px #ff0033";
+    this.classList.add("shake");
+
+    setTimeout(()=>{
+      this.innerHTML = "🔒 LOGIN NOW";
+      this.style.background = "";
+      this.style.boxShadow = "";
+      this.classList.remove("shake");
+    },1200);
+  }
+});
+</script>
+</div>  
+</body>  
+</html>  

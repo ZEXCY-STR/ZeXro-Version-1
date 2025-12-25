@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEXRO CONTROL PANEL</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#12001f,#040008);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.panel{
+  width:380px;
+  background:rgba(15,0,30,.85);
+  padding:30px;
+  border-radius:25px;
+  box-shadow:0 0 50px #c77dff;
+  position:relative;
+}
+.panel::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:25px;
+  background:linear-gradient(120deg,#ff00ff,#00ccff,#ff00ff);
+  background-size:400% 400%;
+  animation:border 6s linear infinite;
+  z-index:-1;
+}
+@keyframes border{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+h1{text-align:center;color:#d39bff;margin-bottom:10px;}
+p{text-align:center;color:#aaa;margin-bottom:25px;}
+.menu{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.menu a{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  height:55px;
+  font-size:17px;
+  font-weight:600;
+  border-radius:35px;
+  text-decoration:none;
+  color:white;
+  background:linear-gradient(90deg,#8e2de2,#ff00ff,#00ccff);
+  background-size:300% 300%;
+  animation:menuFlow 5s linear infinite;
+  box-shadow:
+    0 0 20px rgba(255,0,255,.8),
+    0 0 45px rgba(255,0,255,.6);
+  transition:.35s;
+}
+.menu a:hover{
+  transform:scale(1.06);
+  box-shadow:
+    0 0 35px #ff00ff,
+    0 0 80px rgba(255,0,255,.9);
+}
+.menu a:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 35px #ff00ff;
+}
+.logout{
+  margin-top:20px;
+  width:100%;
+  padding:12px;
+  background:linear-gradient(90deg,#ff0055,#ff00ff);
+  border:none;
+  border-radius:12px;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 0 30px #ff00ff;
+}
+
+@keyframes menuFlow{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.menu a:nth-child(1){background:linear-gradient(90deg,#ff00ff,#ff0055);}
+.menu a:nth-child(2){background:linear-gradient(90deg,#00ffff,#00ccff);}
+.menu a:nth-child(3){background:linear-gradient(90deg,#00ff88,#00cc44);}
+.menu a:nth-child(4){background:linear-gradient(90deg,#ffcc00,#ff9900);}
+.menu a:nth-child(5){background:linear-gradient(90deg,#ff4444,#ff0000);}
+.menu a:nth-child(6){background:linear-gradient(90deg,#8e2de2,#4a00e0);}
+
+</style>
+</head>
+
+<body>
+<div class="panel">
+  <h1>ZEXRO CONTROL PANEL</h1>
+  <p>Welcome Master ZeXro 👑</p>
+
+  <div class="menu">
+   <a href="attack.html">⚡ Attack</a>
+    <a href="#">👁 Tracking</a>
+    <a href="#">📡 Network</a>
+    <a href="#">💾 Database</a>
+    <a href="#">🔐 Security</a>
+    <a href="#">⚙ Settings</a>
+  </div>
+
+  <button class="logout" onclick="location.href='index.html'">LOGOUT</button>
+</div>
+</body>
+</html>
